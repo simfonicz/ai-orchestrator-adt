@@ -2,7 +2,10 @@
 
 ## What ADT is
 
-- 5x your AI Development speed and cut the bugs your AI writes and control your costs.
+- 5x your AI Development speed and cut the bugs your AI writes.
+- Control your costs with per-ticket and per-project token and cost tracking.
+- Built-in management reports show the progress of Epics, Features and tickets in
+  clear, customisable dashboards.
 - Stop your agents writing the wrong thing and over complicating your requests.
 - Run multiple agents in parallel on the same project without compromising quality.
 - Shrink your development team and lifecycle to the minimum.
