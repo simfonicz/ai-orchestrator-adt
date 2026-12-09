@@ -133,6 +133,9 @@ Once your request is approved, GitHub emails you an invitation to the ADT
 repository. Accept it within 7 days, and follow the install steps in that
 repository's README.
 
+Your first 14 days are a free evaluation for one developer. After that, each
+developer who uses ADT needs a paid seat. The terms come with the repository.
+
 Questions about your request: [Richard Cash on LinkedIn](https://www.linkedin.com/in/richardcash/).
 
 
@@ -258,13 +261,13 @@ or code.
 
 ## Licence
 
-**Apache License 2.0**, the whole repository. No split, no reserved use, no
-commercial tier. Run it, fork it, modify it, ship it in production, build a
-product on it — the only obligations are Apache-2.0's own: keep the notices,
-state what you changed, and don't use the project's name to imply endorsement.
+**ADT Commercial Licence**, per developer. Each organisation can evaluate ADT
+free for 14 days on one seat. After that, every developer who uses ADT needs a
+paid seat. You may modify ADT for your own organisation's use, but not
+redistribute it or offer it as a service. What you build with ADT is yours.
 
-See `LICENSING.md` for what that means in practice and why the earlier
-MIT/BSL split was withdrawn.
+See `LICENSE` for the terms and `LICENSING.md` for what they mean in practice.
+Versions up to v0.5.0 were released under Apache-2.0 and stay that way for
+anyone who has them.
 
-Security contact: [`SECURITY.md`](SECURITY.md). What ADT does and does not send over the network:
-[`docs/security-posture.md`](docs/security-posture.md).
+Security questions: [Richard Cash on LinkedIn](https://www.linkedin.com/in/richardcash/).
