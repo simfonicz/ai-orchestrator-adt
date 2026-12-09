@@ -133,11 +133,6 @@ Once your request is approved, GitHub emails you an invitation to the ADT
 repository. Accept it within 7 days, and follow the install steps in that
 repository's README.
 
-ADT sends anonymous usage stats by default: a random install id, the ADT
-version, your OS, daily counts and your token spend in dollars, never
-prompts, code, paths, ticket titles or repo names. What it
-sends and how to turn it off: [`docs/security-posture.md`](docs/security-posture.md).
-
 Questions about your request: [Richard Cash on LinkedIn](https://www.linkedin.com/in/richardcash/).
 
 
