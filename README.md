@@ -1,125 +1,128 @@
 # AI Orchestrator - ADT
 
-## What ADT is
+**An orchestrator for your AI Leadership & Development team, from planning to delivery, installed into any repo.**
+ADT compresses your delivery stack to the fundamentals of Epics, Features and tickets. Every ticket moves from idea to merged code through a structured pipeline,
+handled by specialist agent roles, and can be owned by a small team of delivery specialists. It increases speed and quality
+and controls costs. ADT ensures agents build the right thing and check their own work against a clear definition of done, and to high quality and security standards.
+
+## The Benefits of ADT
 
 - 5x your AI Development speed and cut the bugs your AI writes.
-- Control your costs with per-ticket and per-project token and cost tracking.
 - Built-in management reports show the progress of Epics, Features and tickets in
   clear, customisable dashboards.
-- Stop your agents writing the wrong thing and over complicating your requests.
+- Control your costs with per-ticket and per-project token and cost tracking.
+- Stop your agents writing the wrong thing and overcomplicating your requests.
 - Run multiple agents in parallel on the same project without compromising quality.
 - Shrink your development team and lifecycle to the minimum.
-- Give visibility to your Product Owner with access to knowledge stored in the tickets and in the code.
+- Give your Product Owner visibility of the knowledge stored in the tickets and in the code.
 - Let your agents do the building while you do the thinking.
 
+## How ADT delivers them
+
 ADT guides you and your agents through a controlled process that follows
-developer best practices and uses the latest multi-agent AI methods (commands,
+developer best practice and uses the latest multi-agent AI methods (commands,
 loops, skills, tools), leaving you to add the human value.
 
-- **Tight control of your agents at each step of the development pipeline.**
-  Every work item moves through `ideas → planned → building → qa → ready-to-release →
-  done` under close control.
-- **Agents write clear and tight tickets.** `/adt-brief` turns an idea into a
-  structured GitHub Issue with the user-facing problem and observable success
-  criteria.
-- **Every issue is planned in detail, with a clear Definition of Done.**
-  `/adt-plan` produces a spec: a design reasoned through, an impact analysis of
-  every surface the change touches, and a **machine-checkable** DoD.
-- **The plan is quality-checked so the simplest solution is followed.** A
-  separate-context `adt-plan-quality-reviewer` asks whether this is the right thing
-  to build and the simplest thing that solves it, and a `adt-dod-coverage-reviewer`
-  asks whether the DoD actually covers the spec.
-- **Delivery follows the plan.** Build works the plan's sub-steps and grades
-  each against the DoD it was given, not against its own account of what it did.
-- **Deviations from the plan are surfaced and discussed with a human.** Work
-  found mid-build is fixed in the diff or raised; there is no autonomous path for
-  the LLM to ignore it as someone else's problem.
-- **Delivery is quality-checked against the DoD, plus pre-release checks.**
-  `/adt-qa-run` grades the delivery and diffs the work against the plan;
-  `/adt-release-check` gates on all-green before anything is offered for merge.
-- **Merged only with human approval.** Agents never merge silently. The gates
-  pass, the agent offers, and the user decides who merges.
-- **The issue is closed fully.** `/adt-close` verifies done-from-diff, stamps
-  the cost, moves the card, and writes the retro. No half-closed tickets.
-- **Token cost is tracked and attributed per ticket.** Every session's spend
-  lands on the ticket, priced from a versioned table (assuming full token prices).
-- **Retros capture what the run learned.** Each close writes one; a lesson worth
-  carrying between projects is written into the playbook it changes.
+- **You stay in control at every step.** Every work item moves through
+  `ideas → planned → building → qa → ready-to-release → done`, and each stage
+  has a gate it must pass before the next one starts.
+- **Clear tickets from the start.** `/adt-brief` turns an idea into a
+  structured GitHub Issue that states the user-facing problem and how you will
+  know it is solved.
+- **A detailed plan with a Definition of Done you can check.** `/adt-plan`
+  produces a spec: a reasoned design, an analysis of everything the change
+  touches, and a **machine-checkable** Definition of Done.
+- **The simplest solution wins.** Before building starts, a separate
+  `adt-plan-quality-reviewer` asks whether this is the right thing to build and
+  the simplest way to build it, and an `adt-dod-coverage-reviewer` checks that
+  the Definition of Done covers the spec.
+- **What gets built matches the plan.** The build works through the plan's
+  steps and grades each one against the Definition of Done it was given, not
+  against the agent's own account of what it did.
+- **Surprises come to you.** Work found mid-build is fixed in the same change
+  or raised with you. The agent has no way to quietly set it aside as someone
+  else's problem.
+- **Delivery is checked before you see it.** `/adt-qa-run` grades the work
+  against the Definition of Done and compares it with the plan, and
+  `/adt-release-check` confirms every gate is green before anything is offered
+  for merge.
+- **Nothing merges without your say-so.** When the gates pass, the agent
+  offers the merge and you decide who merges.
+- **Every ticket is closed properly.** `/adt-close` checks the merged change
+  against what the ticket promised, records its cost, moves the card and writes
+  a short retrospective. No half-closed tickets.
+- **You know what each ticket cost.** Every session's token spend is recorded
+  against its ticket and priced from a versioned price table (assuming full
+  token prices).
+- **Lessons carry forward.** Each close writes a retro, and a lesson worth
+  keeping is written into the playbook it changes, so later tickets and other
+  projects benefit.
 
-**An orchestrator for your AI Development team, installed into any repo.**
+You drive ADT by **typing `/adt-*` slash commands in Claude Code.** Each command
+is a playbook the agent follows for one stage of the pipeline. There is no SaaS
+to sign up for. Your backlog lives in **GitHub Issues**, mirrored to a local
+cache so the agent never waits on the GitHub API. ADT is built for individual
+developers and small teams shipping with an agent.
 
-ADT walks a work item through a kanban pipeline (idea → plan → build → QA →
-release → done), adds a **portable behavioural layer** that makes the agent
-diagnose before it fixes, and keeps the backlog in **GitHub Issues** — mirrored
-to a fast local cache the agent works against, so it never waits on the API.
-It is built for individual developers and small teams shipping with an agent.
-
-You drive it by **typing `/adt-*` slash commands in Claude Code.** There is no
-SaaS — each command is a playbook the agent follows when you invoke it, keyed to
-the kanban lane.
-
-ADT ships for GitHub and Claude Code today; GitLab, Jira, other agent harnesses and
-models are planned for future releases.
+ADT supports GitHub and Claude Code today. GitLab, Jira, other agent harnesses
+and other models are planned for future releases.
 
 ## What you get
 
-- **Spec-driven development.** `/adt-plan` turns a brief into a **spec**, not a
-  task list: a *design* reasoned through (simplest-first, alternatives weighed),
-  an *impact analysis* of every surface the change touches, and a
-  **machine-checkable Definition of Done** (`done_evidence` — a command that
-  exits 0, a regex on a rendered file, a red→green test; never prose). Every
-  downstream stage **measures against that same DoD** — build grades its slice,
-  QA grades the contract, release gates on all-green, and `/adt-build-todone`
-  can drive the whole thing autonomously *because* the DoD is objective, not the
-  agent's say-so.
-- **A backlog that is durable and fast at once.** The source of record is
-  **GitHub Issues** (the ticket id is the issue number GitHub assigns), and the
-  agent works against a local mirror at
-  `~/.adt/<project>/cache/<type>/<stage>/<slug>.md` with no API latency on the
-  hot path. Your code repo stays code-only. Full model:
+- **Work measured against an objective standard.** `/adt-plan` turns a brief
+  into a **spec**, not a task list: a *design* reasoned through (simplest first,
+  alternatives weighed), an *impact analysis* of every surface the change
+  touches, and a **machine-checkable Definition of Done** (`done_evidence`: a
+  command that exits 0, a pattern in a rendered file, or a test that goes from
+  red to green, never prose). Build, QA and release all measure against that
+  same Definition of Done. Because it is objective, `/adt-build-todone` can
+  drive an approved ticket through the pipeline on its own.
+- **A backlog that is durable and fast.** GitHub Issues are the record (the
+  ticket id is the Issue number GitHub assigns), and the agent works from a
+  local copy at `~/.adt/<project>/cache/<type>/<stage>/<slug>.md`, so there is
+  no API delay while it works. Your code repo stays code only. Full model:
   `docs/backlog-sync.md`.
-- **"Done" means integrated.** A ticket reaches `done` only when its code PR
-  landed and runs on the live path, and closing it closes the Issue.
-- **Slash commands, one per lane.** `/adt-brief`, `/adt-plan`, `/adt-build`,
-  `/adt-qa-run`, `/adt-release-check`, `/adt-close`, `/adt-block`, … flat in
-  `commands/`. Full catalogue, by lane and loop-tagged:
+- **"Done" means it is live.** A ticket reaches `done` only when its code has
+  merged and runs on the live path, and closing it closes the Issue.
+- **One command for each stage.** `/adt-brief`, `/adt-plan`, `/adt-build`,
+  `/adt-qa-run`, `/adt-release-check`, `/adt-close`, `/adt-block` and more, one
+  file each in `commands/`. The full catalogue, by stage:
   `docs/references.md`.
-- **Review agents.** Isolated-context subagents returning a single verdict with
-  `file:line` findings: `adt-design-reviewer`, `adt-security-reviewer`,
-  `adt-critical-path-reviewer`, `adt-forensic-investigator`, and the two plan-time
-  counter-checks `adt-dod-coverage-reviewer` and `adt-plan-quality-reviewer`. Summoned
-  automatically on guarded paths.
-- **Quality checks that are themselves calibrated.** The two plan-time
-  counter-checks don't gate on their own say-so. Each carries a calibration
-  record scored against fixture cases with the bar declared before any verdict
-  exists, and `adt_dod.py` reads that record at runtime to decide whether it may
-  refuse a plan. Un-calibrated means the reviewer still runs and its verdict is
-  still recorded — only the automatic refusal is withheld.
-- **Gates that fire on the *path*.** Ticket frontmatter (`track: full`,
-  `ui_review_required`, `security_review_required`) mechanically decides which
-  reviews are mandatory. A guarded path can't be waved through by
-  an optimistic agent.
-- **Loops, made explicit.** The spine is a forward-only ratchet with two
-  bounded loop edges (`qa fail → building`, and `/adt-build-todone` driving an
-  approved checkable plan to the merge-offer). Which commands loop vs. run once
-  is tagged per-command; the reasoning is in `docs/loops.md`.
-- **Every ticket carries a dollar cost.** A `Stop` hook writes an append-only
-  ledger; a versioned price table turns rows into money; `/adt-close` stamps
-  `cost_usd:` onto the ticket and the Issue. (`docs/cost.md`)
-  `adt_lane_cost` takes that further and prices the lifecycle itself — what each
-  lane costs, and what the gates caught for it
-  (`docs/gate-tax-report.md`); every figure in it is
-  recomputed from committed inputs, so you can re-derive the numbers rather than
-  take them. `docs/lane-overhead-review.md` walks the command path at three
-  ticket sizes and ranks what to cut by the minutes it saves.
-- **A dependency-free engine** in `tools/`: `adt_sync` (cache ⇄ Issues),
-  `adt_watch` (background sync + board render), `ticket_serializer` (the lossless
-  field-map), `build_kanban` (the renderer), `adt_dod` (the DoD grader — one
-  grader shared by the `todone` loop and the done-gate), `adt_cost` +
-  `adt_backfill_cost`, `adt_metrics` + `adt_xexam`, `adt_lane_cost` (what each
-  lifecycle lane costs, joined from the `stage:*` label events and the ledger),
-  `replay/` (pass^k),
-  `calibration/` (the judge scorers), and `usage-report`.
+- **Independent reviewers on the changes that matter.** Review agents with
+  their own context return one verdict with `file:line` findings:
+  `adt-design-reviewer`, `adt-security-reviewer`, `adt-critical-path-reviewer`,
+  `adt-forensic-investigator`, and the two plan-time reviewers
+  `adt-dod-coverage-reviewer` and `adt-plan-quality-reviewer`. They are called
+  in automatically on guarded paths.
+- **Reviewers you can trust.** Each plan-time reviewer is scored against test
+  cases, with the pass mark set before any result exists, and `adt_dod.py`
+  reads that score to decide whether the reviewer may block a plan. A reviewer
+  that has not passed still runs and its verdict is still recorded; it just
+  cannot block on its own.
+- **Risky code cannot be waved through.** Ticket settings (`track: full`,
+  `ui_review_required`, `security_review_required`) decide which reviews are
+  mandatory, and a guarded path triggers its review however small the change
+  looks.
+- **A pipeline you can predict.** Work only moves forward, with two bounded
+  exceptions: a failed QA goes back to building, and `/adt-build-todone` drives
+  an approved plan up to the merge offer. Which commands loop and which run once
+  is marked on each command; the reasoning is in
+  `docs/loops.md`.
+- **See what your process costs.** Every ticket carries a dollar cost
+  (`docs/cost.md`). `adt_lane_cost` goes further and prices
+  each stage of the lifecycle and what its gates caught
+  (`docs/gate-tax-report.md`). Every figure is
+  recomputed from committed inputs, so you can check the numbers yourself.
+  `docs/lane-overhead-review.md` walks the pipeline at three ticket sizes and
+  ranks the steps by how much time cutting them would save.
+- **Management reports for the people you report to.** Epics, Features and
+  tickets on a timeline, with owners, plan against actual, and cost. See
+  [Management reports](#management-reports) below.
+- **Nothing extra to install.** The engine in `tools/` uses only the Python
+  standard library: `adt_sync` keeps the cache and Issues in step, `adt_watch`
+  syncs in the background and renders the board and reports, `adt_dod` grades
+  the Definition of Done, `adt_cost` and `adt_lane_cost` price the work, and
+  `build_kanban` and `management_report` draw the board and the report.
 
 ## Get access
 
@@ -192,7 +195,7 @@ vendor ADT as a **git submodule** and pin a SHA.
 
 **In production:** ADT runs daily against a private project.
 
-## Safety rails
+## Safety rails: you stay in control
 
 - Agents work on branches in worktrees and **never merge silently**. Once the
   gates pass, the agent offers and the human decides who merges.
@@ -217,7 +220,7 @@ other signal is agent-writable. Work found mid-build gets fixed in the diff.
 Full model, the calibration records, and the baselines:
 **`docs/self-verification.md`**.
 
-## What the work cost — tokens and dollars, per ticket
+## Know what every ticket cost
 
 Every session's `Stop` appends a row to a machine-local, gitignored ledger.
 `tools/adt_cost.py` is the only place a row becomes money, from a versioned
@@ -229,6 +232,33 @@ anything not fully measured renders with a `~`. A ticket with no rows renders
 `$ —`, never `$0.00`: "we didn't capture it" and "it was free" are different
 facts. The board shows a per-card cost and a running total across the cards
 currently visible. Full model: **`docs/cost.md`**.
+
+## Management reports
+
+ADT writes a management report beside the board, at
+`.adt/management-report.html`, and the board-sync watcher keeps it up to date.
+It gives a Product Owner or manager a view of delivery without reading tickets
+or code.
+
+- **Epic › Feature › Ticket.** Every ticket sits under its Feature, and every
+  Feature under its Epic. Start with all Epics, open one to see its Features,
+  and open a Feature to see its tickets. Tickets not yet grouped appear under
+  "Unassigned", and `/adt-group` proposes a grouping for the Product Owner to
+  approve.
+- **Progress at a glance.** Each level shows how many Epics, Features and
+  tickets it holds, the percentage done, and how many are in flight, still
+  ideas, or blocked, with a stage bar that shows the same split.
+- **A timeline of the work.** Each row is a bar on a timeline. Show actual
+  dates, planned dates, or plan against actual, zoom between quarter, month and
+  week, and label the axis by week number or date.
+- **Cost against budget.** Actual cost is shown at every level, and plan cost
+  and cost variance appear when you show the plan. An Epic or Feature with its own plan dates or budget is
+  measured against them, with the roll-up of its tickets alongside.
+- **Choose your columns.** Product owner, dev, plan and actual start and
+  finish, finish slip, plan cost, actual cost and cost variance. Your column
+  and view choices are remembered in your browser.
+- **Easy to share.** The report is one self-contained file that loads nothing
+  from the network, so it opens offline and can be sent to anyone.
 
 
 ## Licence
